@@ -1,0 +1,87 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Inventario";
+    // Reutiliza las categorías en el desplegable y en las secciones del catálogo.
+    var categorias = new[]
+    {
+        (Valor: "Abarrotes", Etiqueta: "Abarrotes"),
+        (Valor: "Lacteos", Etiqueta: "Lácteos"),
+        (Valor: "Frutas y Verduras", Etiqueta: "Frutas y verduras"),
+        (Valor: "Limpieza", Etiqueta: "Limpieza")
+    };
+    var productosPorCategoria = Model.Productos.ToLookup(producto => producto.Categoria);
+}
+
+<div class="catalogo" id="catalogo">
+    <header class="catalogo-encabezado">
+        <h1><button class="catalogo-titulo" id="catalogo-titulo" type="button">Inventario</button></h1>
+        <p class="catalogo-total">@Model.Productos.Count productos registrados</p>
+        <p class="catalogo-modo" id="catalogo-modo" role="status"></p>
+    </header>
+
+    @* details abre el formulario sin JavaScript. Los campos siguen enviándose a OnPost. *@
+    <details class="catalogo-alta">
+        <summary>Agregar producto</summary>
+        <form method="post" class="catalogo-formulario">
+            <div>
+                <label for="nombre">Nombre</label>
+                <input id="nombre" name="nombre" type="text" maxlength="100" required>
+            </div>
+            <div>
+                <label for="precio">Precio</label>
+                <input id="precio" name="precio" type="number" min="0.01" max="99999999.99" step="0.01" required>
+            </div>
+            <div>
+                <label for="existencia">Existencia</label>
+                <input id="existencia" name="existencia" type="number" min="0" required>
+            </div>
+            <div>
+                <label for="categoria">Categoría</label>
+                <select id="categoria" name="categoria" required>
+                    <option value="">Selecciona una categoría</option>
+                    @foreach (var categoria in categorias)
+                    {
+                        <option value="@categoria.Valor">@categoria.Etiqueta</option>
+                    }
+                </select>
+            </div>
+            <button type="submit" class="catalogo-guardar">Guardar</button>
+        </form>
+    </details>
+
+    @* El aviso de alta o de error se muestra aunque el formulario esté cerrado. *@
+    @if (!string.IsNullOrEmpty(Model.MensajeSistema))
+    {
+        <p class="catalogo-aviso" role="status">@Model.MensajeSistema</p>
+    }
+
+    @* Cada categoría presenta los productos que OnGet ya cargó de SQL Server. *@
+    @foreach (var categoria in categorias)
+    {
+        var productos = productosPorCategoria[categoria.Valor];
+        <section class="catalogo-categoria">
+            <h2>@categoria.Etiqueta</h2>
+            @if (productos.Any())
+            {
+                <ul class="catalogo-fichas">
+                    @foreach (var producto in productos)
+                    {
+                        <li class="catalogo-ficha">
+                            <span class="catalogo-sku">@producto.SKU</span>
+                            <h3>@producto.Nombre</h3>
+                            <div class="catalogo-datos">
+                                <strong>@producto.Precio.ToString("C")</strong>
+                                <span>Existencia: @producto.Existencia</span>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <p class="catalogo-vacio">Sin productos registrados.</p>
+            }
+        </section>
+    }
+</div>

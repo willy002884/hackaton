@@ -1,0 +1,4 @@
+<Solution>
+  <!-- Ruta del proyecto que carga la solución. -->
+  <Project Path="PracticaRepaso2RicardoChavero/hackaton.csproj" />
+</Solution>

@@ -1,0 +1,53 @@
+﻿/* Ajusta el título de la barra para que pueda partirse en varias líneas. */
+a.navbar-brand {
+  white-space: normal;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* Color de los enlaces del diseño compartido. */
+a {
+  color: #0077cc;
+}
+
+/* Color del botón principal. */
+.btn-primary {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+/* Color para los elementos activos de un menú tipo píldora. */
+.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+  color: #fff;
+  background-color: #1b6ec2;
+  border-color: #1861ac;
+}
+
+/* Bordes claros para separar elementos del diseño. */
+.border-top {
+  border-top: 1px solid #e5e5e5;
+}
+.border-bottom {
+  border-bottom: 1px solid #e5e5e5;
+}
+
+/* Sombra suave para dar relieve. */
+.box-shadow {
+  box-shadow: 0 .25rem .75rem rgba(0, 0, 0, .05);
+}
+
+/* Tamaño de texto para botones que usen la clase accept-policy. */
+button.accept-policy {
+  font-size: 1rem;
+  line-height: inherit;
+}
+
+/* Coloca el pie en la parte inferior del documento. */
+.footer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  white-space: nowrap;
+  line-height: 60px;
+}

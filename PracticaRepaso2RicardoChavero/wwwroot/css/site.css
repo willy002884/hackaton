@@ -1,0 +1,223 @@
+/* Tamaño base del texto en pantallas pequeñas. */
+html {
+  font-size: 14px;
+}
+
+/* Aumenta el tamaño base desde 768 píxeles de ancho. */
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* Resalta los controles cuando reciben el foco, por ejemplo al navegar con Tab. */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  /* El documento ocupa al menos toda la altura visible. */
+  position: relative;
+  min-height: 100%;
+}
+
+/* Reserva espacio vertical para el pie de página. */
+body {
+  margin-bottom: 60px;
+}
+
+/* Controla el color y la alineación del texto de ejemplo en campos flotantes. */
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* El catálogo usa variables para cambiar de tema sin cambiar las fichas. */
+.catalogo {
+  --fondo: #fbf5eb;
+  --panel: #fffdf9;
+  --texto: #2c2521;
+  --suave: #6e5748;
+  --linea: #e6d6c7;
+  --acento: #963d29;
+  --boton: #fff;
+  background: var(--fondo);
+  color: var(--texto);
+  padding: clamp(1.1rem, 4vw, 2.5rem);
+}
+
+.catalogo[data-tema="noche"] {
+  --fondo: #211f29;
+  --panel: #302c3c;
+  --texto: #f5edf9;
+  --suave: #d4c5df;
+  --linea: #574b63;
+  --acento: #e8bcff;
+  --boton: #301e3b;
+  color-scheme: dark;
+}
+
+.catalogo[data-tema="bosque"] {
+  --fondo: #e8f3e8;
+  --panel: #f9fff9;
+  --texto: #173328;
+  --suave: #41614f;
+  --linea: #b6d0bf;
+  --acento: #25654a;
+}
+
+.catalogo[data-tema="oceano"] {
+  --fondo: #e7f2fc;
+  --panel: #f8fcff;
+  --texto: #112b46;
+  --suave: #385b7a;
+  --linea: #b6cde4;
+  --acento: #255a91;
+}
+
+.catalogo-encabezado {
+  border-bottom: 2px solid var(--acento);
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+}
+
+.catalogo-encabezado h1 {
+  margin: 0 0 0.25rem;
+}
+
+.catalogo-titulo {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: 700 clamp(2.1rem, 6vw, 3.6rem) / 1.1 Georgia, serif;
+  padding: 0;
+}
+
+.catalogo-total, .catalogo-modo, .catalogo-vacio {
+  color: var(--suave);
+  margin: 0;
+}
+
+.catalogo-modo:not(:empty) {
+  color: var(--acento);
+  margin-top: 0.4rem;
+}
+
+.catalogo-alta, .catalogo-aviso {
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.catalogo-alta summary {
+  color: var(--acento);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.catalogo-formulario {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.catalogo-formulario label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.catalogo-formulario input, .catalogo-formulario select {
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  border-radius: 0.2rem;
+  color: var(--texto);
+  min-height: 2.5rem;
+  padding: 0.35rem 0.5rem;
+  width: 100%;
+}
+
+.catalogo-guardar {
+  background: var(--acento);
+  border: 0;
+  border-radius: 0.2rem;
+  color: var(--boton);
+  font-weight: 700;
+  min-height: 2.5rem;
+  padding: 0.35rem 1rem;
+}
+
+.catalogo :focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.catalogo-categoria {
+  margin-top: 1.5rem;
+}
+
+.catalogo-categoria h2 {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  margin-bottom: 0.65rem;
+}
+
+/* Las fichas pasan de una columna a varias conforme crece la pantalla. */
+.catalogo-fichas {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.catalogo-ficha {
+  background: var(--panel);
+  border: 1px solid var(--linea);
+  border-left: 3px solid var(--acento);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0.75rem;
+}
+
+.catalogo-sku {
+  color: var(--suave);
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.catalogo-ficha h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0.3rem 0 0.55rem;
+  overflow-wrap: anywhere;
+}
+
+.catalogo-datos {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.65rem;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.catalogo-datos span {
+  color: var(--suave);
+  font-size: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .catalogo-formulario {
+    align-items: end;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr) auto;
+  }
+}
